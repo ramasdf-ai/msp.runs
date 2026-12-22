@@ -4,19 +4,6 @@
   "from": "https://mahina.app/app/bypupu-1r.myshopify.com",
   "events": [
     {
-      "id": "2026-12-21-mill-city-highland-community-run",
-      "name": "Highland Community Run",
-      "date": "2026-12-21",
-      "start_time": "18:00",
-      "type": "group-run",
-      "venue": "767 Cleveland Ave S (Mill City Running Highland)",
-      "city": "St. Paul",
-      "host": "Mill City Running",
-      "url": "https://www.millcityrunning.com/pages/calendar",
-      "description": "Bringing the party to Saint Paul. Join us every Monday night in Highland Park for a free community run. Choose from routes ranging from 2–7 miles, with pace groups for everyone—from sub-7-minute miles to 13+ minute miles, plus a welcoming walking crew. Every other week we rotate between two route options, and Team Northbound vs. Team Southbound remains one of the shop's most hotly debated rivalries. Looking for a little extra credit? Save time at check-in by signing the one-time waiver before your first run. Check out the routes and FAQs here.",
-      "added": "2026-11-05"
-    },
-    {
       "id": "2026-12-22-mill-city-northeast-community-run",
       "name": "Northeast Community Run",
       "date": "2026-12-22",
@@ -509,6 +496,19 @@
       "url": "https://www.millcityrunning.com/pages/calendar",
       "description": "Our Assisted Long Run is hosted about every other week (ok…twice a month) and includes pre-mapped routes ranging from 6-20 miles. Along the course you’ll find multiple aid stations where runners have the opportunity to hydrate and refuel. We update the start time to match the daylight during the seasons. ALRs start at 7:00AM from May through September, and 8:00AM from October through April. Routes can be found here .",
       "added": "2026-12-19"
+    },
+    {
+      "id": "2027-03-22-mill-city-highland-community-run",
+      "name": "Highland Community Run",
+      "date": "2027-03-22",
+      "start_time": "18:00",
+      "type": "group-run",
+      "venue": "767 Cleveland Ave S (Mill City Running Highland)",
+      "city": "St. Paul",
+      "host": "Mill City Running",
+      "url": "https://www.millcityrunning.com/pages/calendar",
+      "description": "Bringing the party to Saint Paul. Join us every Monday night in Highland Park for a free community run. Choose from routes ranging from 2–7 miles, with pace groups for everyone—from sub-7-minute miles to 13+ minute miles, plus a welcoming walking crew. Every other week we rotate between two route options, and Team Northbound vs. Team Southbound remains one of the shop's most hotly debated rivalries. Looking for a little extra credit? Save time at check-in by signing the one-time waiver before your first run. Check out the routes and FAQs here.",
+      "added": "2026-12-21"
     }
   ]
 }
