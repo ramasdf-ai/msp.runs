@@ -1,0 +1,59 @@
+name: Scrape calendars and refresh Vercel
+
+# Vercel builds and hosts the site (it deploys every push to main on its own).
+# This workflow does the two things Vercel can't:
+#   1. Runs the Playwright scrapers and commits src/data/scraped back to main.
+#      That push makes Vercel redeploy.
+#   2. When nothing changed, calls the Vercel deploy hook so the hourly rebuild
+#      still happens: past events drop off, feeds and approved form rows refresh.
+
+on:
+  schedule:
+    - cron: '7 * * * *' # hourly
+  workflow_dispatch:
+
+permissions:
+  contents: write # lets the job commit fresh scraped events back to main
+
+concurrency:
+  group: refresh
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: scrapers/package-lock.json
+      # Scrapers never fail the run: on any problem they keep the last good
+      # src/data/scraped/*.json and leave a warning on the run.
+      - name: Scrape club calendars
+        continue-on-error: true
+        timeout-minutes: 10
+        working-directory: scrapers
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          node run.mjs
+      - name: Save scraped events
+        id: save
+        continue-on-error: true
+        run: |
+          git add src/data/scraped
+          if git diff --cached --quiet; then echo "No changes to scraped events"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898732+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update scraped events"
+          # Pushes made with GITHUB_TOKEN still reach Vercel's Git integration.
+          git push && echo "pushed=true" >> "$GITHUB_OUTPUT" || echo "::warning title=Scrapers::Couldn't push scraped events (main moved?)"
+      - name: Trigger Vercel rebuild
+        if: steps.save.outputs.pushed != 'true'
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "::warning title=Vercel::VERCEL_DEPLOY_HOOK_URL secret is not set, skipping rebuild"; exit 0; fi
+          curl -fsS -X POST "$HOOK"

@@ -33,7 +33,15 @@ npm run build    # outputs dist/
 
 ## Deploy
 
-Pushing to `main` deploys to GitHub Pages via `.github/workflows/deploy.yml` (enable Pages → Source: GitHub Actions in repo settings). It also rebuilds hourly, so past events drop off and approved submissions appear.
+The site is hosted on [Vercel](https://vercel.com). Vercel builds and deploys every push to `main`, and every pull request gets its own preview URL.
+
+One-time setup:
+
+1. In Vercel, **Add New → Project**, import `ramasdf-ai/msp.runs`. The Astro preset and `vercel.json` cover the build, so leave the defaults.
+2. In **Settings → Environment Variables**, add `SUBMISSIONS_CSV_URL` (the published response-sheet CSV). Add `SITE` too once a custom domain is attached, e.g. `https://msp.run`; until then the `*.vercel.app` production URL is used.
+3. In **Settings → Git → Deploy Hooks**, create a hook for `main` and save its URL as the `VERCEL_DEPLOY_HOOK_URL` repository secret in GitHub.
+
+`.github/workflows/refresh.yml` runs hourly in GitHub Actions: it scrapes the club calendars, commits any changes to `main` (which redeploys), and otherwise calls the deploy hook, so past events drop off and approved submissions appear.
 
 ## Form submissions
 
